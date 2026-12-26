@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Potterhead Chronicles | Harry Potter Fan Site</title>
+<meta name="description" content="The Potterhead Chronicles is an unofficial Harry Potter fan site with a Sorting Hat quiz, your Hogwarts letter, spells, wands, pets and stories.">
+<style>
+:root{--gold:#d8b56d;--cream:#f4e8c9;--ink:#211a16;--night:#090d19;--wine:#5b1725}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top,#202943 0,#0b1020 48%,#080b14 100%);color:#f7f0df;font-family:Georgia,serif}
+header{text-align:center;padding:58px 18px 35px;background:linear-gradient(#080b14cc,#080b1466),repeating-linear-gradient(90deg,#171d2c 0 2px,#111827 2px 6px)}
+.eyebrow{letter-spacing:4px;color:var(--gold);font-size:.78rem;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,7vw,4.8rem);margin:12px 0;color:#f5e5bd;text-shadow:0 3px 22px #d8b56d55}
+header p{max-width:650px;margin:0 auto;color:#d6d0c3;line-height:1.7}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#090d19ee;border-bottom:1px solid #b99a5b55;backdrop-filter:blur(10px)}
+nav a{color:#e8d5a8;text-decoration:none;padding:8px 12px;border:1px solid #806b4555;border-radius:20px;font-size:.9rem}
+nav a:hover{background:#6b2635}
+main{max-width:1050px;margin:auto;padding:24px 16px 70px}
+section{margin:28px 0;padding:25px;border:1px solid #b99a5b55;border-radius:18px;background:linear-gradient(145deg,#182137dd,#101726ee);box-shadow:0 12px 35px #0004}
+h2{color:#f0d69c;margin-top:0;font-size:1.8rem}
+.sub{color:#c9c3b6;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.house,.fact,.spell{padding:17px;border-radius:13px;background:#0c1424;border:1px solid #a88d5b55}
+.house h3,.fact h3{margin:0 0 8px;color:#f1d89f}
+.house p,.fact p{margin:0;color:#c9c6bf;line-height:1.55}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #b99a5b;background:#f5ebd4;color:#241b16;font:1rem Georgia}
+button{cursor:pointer;border:0;border-radius:24px;padding:12px 19px;background:linear-gradient(120deg,#d9b76d,#9c6b37);color:#21170d;font: bold 1rem Georgia;margin-top:12px}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.question{padding:15px;margin:12px 0;background:#0c1424;border-radius:12px}
+.question label{display:block;padding:6px 0;color:#e4ddcf}
+#quizResult{margin-top:16px;color:#f1d89f;font-size:1.15rem}
+#letterFrame{display:block;width:100%;height:80vh;margin-top:16px;border:1px solid #b99a5b55;border-radius:12px;background:#090d18}
+#letterFrame[hidden]{display:none}
+.spell .meaning{margin:10px 0 0;color:#e8d5a8;line-height:1.55}.spell .meaning:empty{display:none}
+.part{margin:28px 0 14px;font-size:1.35rem;color:#f0d69c}.danger-title{color:#ff9c9c}.fact.danger{border-color:#a93a4a;background:#2a0f18}.fact.counter{border-color:#4f8f7a}
+.owners li{margin:10px 0;line-height:1.55;color:#c9c6bf}.owners strong{color:#f1d89f}
+#music{position:fixed;right:12px;bottom:12px;z-index:10;margin:0;box-shadow:0 4px 14px #0008}
+.story p{color:#d6d0c3;line-height:1.75;margin:0 0 14px}
+nav{transition:transform .25s}nav.away{transform:translateY(-100%);pointer-events:none}
+footer{text-align:center;padding:30px;color:#aaa18f;font-size:.85rem}
+small{color:#bdb5a6}
+@media(max-width:600px){section{padding:18px}nav a{font-size:.8rem;padding:7px 9px}}
+</style>
+</head>
+<body>
+<button id="music" type="button" aria-pressed="false">🎵 Music: Off</button>
+<div style="text-align:center;padding:10px"><button id="pick" type="button">📂 Play my own song</button><input id="songFile" type="file" accept="audio/*" hidden>
+ <iframe title="Official soundtrack: Prologue on Spotify" src="https://open.spotify.com/embed/track/6CeCOC2zx1qS8mQNYHe6IM" width="100%" height="152" style="display:block;max-width:520px;margin:14px auto 0;border:0;border-radius:12px" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+ <small>Tap play above (internet needed). <a href="https://open.spotify.com/track/6CeCOC2zx1qS8mQNYHe6IM" target="_blank" rel="noopener" style="color:#e8d5a8">Open in Spotify</a></small></div>
+<header>
+ <div class="eyebrow">A little magic for every Potterhead</div>
+ <h1>The Potterhead Chronicles</h1>
+ <p>Your unofficial corner of the Wizarding World. Discover secrets, find your house, practise a few spells, and see whether an owl has found you.</p>
+</header>
+<nav>
+ <a href="#houses">Houses</a><a href="#sorting">Sorting Hat</a><a href="#letter">Your Letter</a><a href="#facts">Fun Facts</a><a href="#spells">Spellbook</a><a href="#wands">Wands</a><a href="#bravery">Bravery Corner</a><a href="#pets">Pets</a><a href="#masters">Honored Masters</a><a href="#platform">Platform 9¾</a><a href="#express">Hogwarts Express</a><a href="#history">Hogwarts Story</a><a href="#teachers">Teachers</a><a href="#triwizard">Triwizard</a><a href="#finder">Character Finder</a>
+</nav>
+<main>
+<section id="houses">
+ <h2>✦ The Four Houses</h2>
+ <div class="grid">
+  <article class="house"><h3>🦁 Gryffindor</h3><p>For the brave, daring, and chivalrous. Courage matters—even when you feel afraid.</p></article>
+  <article class="house"><h3>🐍 Slytherin</h3><p>For the ambitious, resourceful, and determined. Greatness can come from clever choices.</p></article>
+  <article class="house"><h3>🦅 Ravenclaw</h3><p>For the curious, thoughtful, and wise. A sharp mind and a love of learning shine here.</p></article>
+  <article class="house"><h3>🦡 Hufflepuff</h3><p>For the patient, loyal, and fair. Kindness and hard work are powerful forms of magic.</p></article>
+ </div>
+</section>
+<section id="sorting">
+ <h2>🎩 The Sorting Hat</h2>
+ <p class="sub">Answer these quick questions and let the hat make a playful choice. It is just for fun—your house is what you value most!</p>
+ <div id="quiz"></div>
+ <button onclick="sortMe()">Let the Hat Decide</button>
+ <div id="quizResult" aria-live="polite"></div>
+</section>
+<section id="letter">
+ <h2>🦉 Your Hogwarts Joining Letter</h2>
+ <p class="sub">Enter your name. A very important piece of post is waiting for you…</p>
+ <input id="wizardName" maxlength="45" placeholder="Enter your name" autocomplete="name">
+ <button onclick="makeLetter()">Receive My Letter ✉</button>
+ <small id="letterHint" style="display:block;margin-top:10px" aria-live="polite">The owl is standing by. (A new tab may need permission to open.)</small>
+ <iframe id="letterFrame" title="Your Hogwarts letter" hidden></iframe>
+</section>
+<section id="facts">
+ <h2>✨ Potterhead Fun Facts</h2>
+ <p class="sub">A few magical details from the books and films. How many did you already know?</p>
+ <div class="grid" id="factsGrid"></div>
+</section>
+<section id="spells">
+ <h2>📖 Mini Spellbook</h2>
+ <p class="sub">Tap a spell to reveal its Wizarding World meaning.</p>
+ <div class="grid" id="spellGrid"></div>
+ <h3 class="part danger-title">⚠ Dangerous Spells</h3>
+ <div class="grid">
+  <article class="fact danger"><h3>Avada Kedavra</h3><p>The Killing Curse. It causes instant death. One of the three Unforgivable Curses.</p></article>
+  <article class="fact danger"><h3>Crucio</h3><p>The Cruciatus Curse. It causes terrible pain. Unforgivable.</p></article>
+  <article class="fact danger"><h3>Imperio</h3><p>The Imperius Curse. It controls the victim's actions. Unforgivable.</p></article>
+  <article class="fact danger"><h3>Sectumsempra</h3><p>A curse invented by Snape that causes deep cuts.</p></article>
+  <article class="fact danger"><h3>Fiendfyre</h3><p>Cursed fire that is very hard to control and can destroy Horcruxes.</p></article>
+  <article class="fact danger"><h3>Serpensortia</h3><p>Conjures a snake that can attack.</p></article>
+ </div>
+ <h3 class="part">🛡 Counter-Spells and Defences</h3>
+ <div class="grid">
+  <article class="fact counter"><h3>Against Avada Kedavra</h3><p>No counter-spell. You must dodge or block it with a solid object. Lily's loving sacrifice gave Harry rare protection.</p></article>
+  <article class="fact counter"><h3>Against Crucio</h3><p>No counter-spell is known. Dodge it or stop the caster.</p></article>
+  <article class="fact counter"><h3>Against Imperio</h3><p>No counter-spell is taught. A very strong will can resist it, as Harry does.</p></article>
+  <article class="fact counter"><h3>Against Sectumsempra</h3><p>Vulnera Sanentur: a healing spell Snape uses to close the wounds.</p></article>
+  <article class="fact counter"><h3>Against Fiendfyre</h3><p>No counter-spell is named in the books. Escape it.</p></article>
+  <article class="fact counter"><h3>Against Serpensortia</h3><p>Vipera Evanesca: makes the conjured snake vanish.</p></article>
+ </div>
+</section>
+<section id="wands">
+ <h2>🪄 Wands and Their Owners</h2>
+ <p class="sub">Known wands of well-known characters. Some details come from J.K. Rowling's writing outside the seven novels.</p>
+ <div class="grid">
+  <article class="fact"><h3>Harry Potter</h3><p>Holly, phoenix feather, 11 inches.</p></article>
+  <article class="fact"><h3>Hermione Granger</h3><p>Vine, dragon heartstring, 10¾ inches.</p></article>
+  <article class="fact"><h3>Ron Weasley</h3><p>First Charlie's old wand: ash, unicorn hair, 12 inches. Later willow, unicorn hair, 14 inches.</p></article>
+  <article class="fact"><h3>Lord Voldemort</h3><p>Yew, phoenix feather, 13½ inches. Its core and Harry's came from Fawkes.</p></article>
+  <article class="fact"><h3>Albus Dumbledore</h3><p>The Elder Wand: elder, Thestral tail hair, 15 inches.</p></article>
+  <article class="fact"><h3>Draco Malfoy</h3><p>Hawthorn, unicorn hair, 10 inches.</p></article>
+  <article class="fact"><h3>Neville Longbottom</h3><p>First his father's wand. Later cherry and unicorn hair.</p></article>
+  <article class="fact"><h3>Cedric Diggory</h3><p>Ash, unicorn hair, 12¼ inches.</p></article>
+  <article class="fact"><h3>Fleur Delacour</h3><p>Rosewood, veela hair, 9½ inches.</p></article>
+  <article class="fact"><h3>Viktor Krum</h3><p>Hornbeam, dragon heartstring, 10¼ inches.</p></article>
+  <article class="fact"><h3>James Potter</h3><p>Mahogany, 11 inches.</p></article>
+  <article class="fact"><h3>Lily Potter</h3><p>Willow, 10¼ inches.</p></article>
+  <article class="fact"><h3>Rubeus Hagrid</h3><p>Oak, 16 inches. Broken, and apparently hidden in his pink umbrella.</p></article>
+  <article class="fact"><h3>Minerva McGonagall</h3><p>Fir, dragon heartstring, 9½ inches.</p></article>
+  <article class="fact"><h3>Remus Lupin</h3><p>Cypress, unicorn hair, 10¼ inches.</p></article>
+  <article class="fact"><h3>Bellatrix Lestrange</h3><p>Walnut, dragon heartstring, 12¾ inches.</p></article>
+  <article class="fact"><h3>Peter Pettigrew</h3><p>Chestnut, dragon heartstring, 9¼ inches.</p></article>
+  <article class="fact"><h3>Lucius Malfoy</h3><p>Elm, dragon heartstring.</p></article>
+ </div>
+ <h3 class="part">Owners of the Elder Wand, in order</h3>
+ <p class="sub">The early history has gaps, so this follows the best-known chain.</p>
+ <ol class="owners">
+  <li><strong>Antioch Peverell</strong><br>The first owner in the Tale of the Three Brothers. He is murdered for it.</li>
+  <li><strong>Unnamed thief</strong><br>Takes the wand after killing Antioch.</li>
+  <li><strong>Emeric the Evil</strong><br>A violent early owner.</li>
+  <li><strong>Egbert the Egregious</strong><br>Kills Emeric and takes it.</li>
+  <li><strong>Godelot</strong><br>A later owner who studied Dark magic.</li>
+  <li><strong>Hereward</strong><br>Godelot's son, who takes it from him.</li>
+  <li><strong>Barnabas Deverill</strong><br>Takes it from Hereward.</li>
+  <li><strong>Loxias</strong><br>Kills Deverill for it.</li>
+  <li><strong>Arcus or Livius</strong><br>The history is unclear here; both claimed it.</li>
+  <li><strong>Gregorovitch</strong><br>A wandmaker who had it for a time.</li>
+  <li><strong>Gellert Grindelwald</strong><br>Steals it from Gregorovitch.</li>
+  <li><strong>Albus Dumbledore</strong><br>Wins it by defeating Grindelwald in 1945.</li>
+  <li><strong>Draco Malfoy</strong><br>Becomes its master by disarming Dumbledore, without ever holding it.</li>
+  <li><strong>Harry Potter</strong><br>Becomes master by overpowering Draco.</li>
+ </ol>
+ <p class="sub">Voldemort and Snape were never its true master. Voldemort only held it.</p>
+</section>
+<section id="bravery">
+ <h2>🦁 Bravery Corner</h2>
+ <h3 class="part">Lily and James Potter</h3>
+ <div class="story">
+  <p>James and Lily met as students at Hogwarts, both in Gryffindor. At first Lily found James arrogant. He matured, they fell in love, married and had a son, Harry.</p>
+  <p>A prophecy spoke of a child who could defeat Voldemort. Voldemort decided it meant Harry, so the family went into hiding in Godric's Hollow, protected by the Fidelius Charm. Only their Secret-Keeper could reveal where they were.</p>
+  <p>They trusted their friend Peter Pettigrew, but he betrayed them. On 31 October 1981, Voldemort came to their home. James tried to hold him off, without his wand, so Lily and Harry could escape. He was killed.</p>
+  <p>Lily stood between Voldemort and her baby. She was offered the chance to step aside, but refused and gave her life. Her loving sacrifice protected Harry.</p>
+ </div>
+ <h3 class="part">How Harry became a Horcrux</h3>
+ <div class="story">
+  <p>A Horcrux is an object or living being that holds a piece of someone's soul. Voldemort had made them to avoid death.</p>
+  <p>When he tried to kill baby Harry, Lily's protection made the curse rebound on Voldemort. His body was destroyed. His soul was already unstable, and a fragment broke off and attached itself to Harry. Voldemort never meant to do this and did not know he had.</p>
+  <p>This left Harry with a lightning scar, a link to Voldemort's mind and the ability to speak Parseltongue.</p>
+  <p>Years later, Harry learned the truth and walked into the Forbidden Forest, ready to die to save others. Voldemort's curse destroyed the soul fragment, but Harry survived, because Voldemort had used Harry's blood to rebuild his own body, which kept Lily's protection alive.</p>
+ </div>
+ <h3 class="part">🦉 Hedwig, Harry's brave friend</h3>
+ <div class="story">
+  <p>Hedwig was Harry's snowy owl and a birthday present from Hagrid. She carried his letters, kept him company through lonely summers at Privet Drive and was proud, clever and loyal.</p>
+  <p>She died while Harry was escaping from Privet Drive. In the film, she flies at a Death Eater to protect him and is struck by a curse. In the book, a curse hits her while she is in her cage.</p>
+ </div>
+</section>
+<section id="pets">
+ <h2>🐾 Pets' Corner</h2>
+ <p class="sub">Pets and animal companions from the books and films.</p>
+ <div class="grid">
+  <article class="fact"><h3>🦉 Hedwig</h3><p>Harry's loyal snowy owl.</p></article>
+  <article class="fact"><h3>🦉 Errol</h3><p>The Weasleys' elderly, clumsy family owl.</p></article>
+  <article class="fact"><h3>🦉 Pigwidgeon</h3><p>Ron's tiny, excitable owl, sent by Sirius.</p></article>
+  <article class="fact"><h3>🦉 Hermes</h3><p>Percy's owl.</p></article>
+  <article class="fact"><h3>🦉 Draco's eagle owl</h3><p>Brings Draco sweets and parcels from home.</p></article>
+  <article class="fact"><h3>🐀 Scabbers</h3><p>Ron's rat, who was really Peter Pettigrew. He was never a true pet at heart.</p></article>
+  <article class="fact"><h3>🐈 Crookshanks</h3><p>Hermione's clever ginger cat.</p></article>
+  <article class="fact"><h3>🐸 Trevor</h3><p>Neville's toad, who often goes missing.</p></article>
+  <article class="fact"><h3>🐈 Mrs Norris</h3><p>Filch's watchful cat.</p></article>
+  <article class="fact"><h3>🔥 Fawkes</h3><p>Dumbledore's loyal phoenix.</p></article>
+  <article class="fact"><h3>🐕 Fang</h3><p>Hagrid's big boarhound, gentle and easily frightened.</p></article>
+  <article class="fact"><h3>🐕 Fluffy</h3><p>Hagrid's three-headed dog, who guards the Philosopher's Stone and falls asleep to music.</p></article>
+  <article class="fact"><h3>🐉 Norbert (Norberta)</h3><p>The baby dragon Hagrid hatched. Later found to be female.</p></article>
+  <article class="fact"><h3>🦅 Buckbeak</h3><p>A hippogriff in Hagrid's care, later called Witherwings.</p></article>
+  <article class="fact"><h3>🕷 Aragog</h3><p>The giant spider Hagrid raised.</p></article>
+  <article class="fact"><h3>🐍 Nagini</h3><p>Voldemort's snake and one of his Horcruxes.</p></article>
+  <article class="fact"><h3>🟣 Arnold</h3><p>Ginny's purple Pygmy Puff.</p></article>
+  <article class="fact"><h3>🐕 Ripper</h3><p>Aunt Marge's bad-tempered bulldog.</p></article>
+  <article class="fact"><h3>🐈 Mrs Figg's cats</h3><p>Including Mr Tibbles, who helps keep watch on Harry.</p></article>
+ </div>
+</section>
+<section id="masters">
+ <h2>🕯 Honored Masters</h2>
+ <p class="sub">Two very different teachers who helped Harry survive.</p>
+ <h3 class="part">Albus Dumbledore: the guide</h3>
+ <div class="story">
+  <p>Dumbledore left baby Harry with the Dursleys, where Lily's protection could continue. At Hogwarts he gave Harry his father's Invisibility Cloak and explained the Mirror of Erised, warning him not to lose himself in dreams.</p>
+  <p>In the second year, he told Harry that our choices show who we are far more than our abilities. He sent help through Fawkes and the Sorting Hat, and in the third year encouraged Harry and Hermione to use the Time-Turner to save Sirius and Buckbeak.</p>
+  <p>Later he taught Harry about Voldemort's past and Horcruxes, preparing him for the final fight.</p>
+ </div>
+ <h3 class="part">Severus Snape: the hidden protector</h3>
+ <div class="story">
+  <p>Snape was often harsh and unfair to Harry, so Harry believed he was an enemy. Yet in the first year, Snape worked a counter-curse to save Harry when Quirrell jinxed his broomstick.</p>
+  <p>He tried to teach Harry Occlumency to guard his mind. Later, his silver doe Patronus led Harry to the Sword of Gryffindor.</p>
+  <p>Snape had loved Lily since childhood. Harry learned from his memories that Snape had risked his life for years to protect him. Harry later named his son Albus Severus in honour of both men.</p>
+ </div>
+</section>
+<section id="platform">
+ <h2>🚂 Platform 9¾</h2>
+ <h3 class="part">What makes it extraordinary</h3>
+ <div class="story">
+  <p><strong>Hidden in plain sight:</strong> it lies between platforms 9 and 10 at King's Cross Station in London, where Muggles never notice it.</p>
+  <p><strong>A magical entrance:</strong> you walk, or run, straight through the solid-looking barrier.</p>
+  <p><strong>The scarlet train:</strong> the Hogwarts Express waits there and leaves at 11 o'clock on 1 September.</p>
+ </div>
+ <h3 class="part">Where the journey began</h3>
+ <div class="story">
+  <p>In 1991, eleven-year-old Harry did not know how to find the platform. Mrs Weasley showed him the way through the barrier.</p>
+  <p>On the train he shared sweets with Ron, met Hermione and Neville, and first stood up to Draco. These meetings began the friendships and rivalries of his school years.</p>
+  <p>In his second year, Dobby sealed the barrier, so Harry and Ron flew to school in an enchanted car. Nineteen years after the great battle, Harry returned to the platform to see his own children off.</p>
+ </div>
+</section>
+<section id="express">
+ <h2>🚂 The Hogwarts Express</h2>
+ <div class="story">
+  <p><strong>The train:</strong> a scarlet steam engine that carries students from London's Platform 9¾ to Hogsmeade station, near Hogwarts.</p>
+  <p><strong>The journey:</strong> it leaves at 11 o'clock on 1 September. Students share compartments, prefects have their own carriage, and the trolley witch sells sweets such as Chocolate Frogs and Pumpkin Pasties.</p>
+  <p><strong>First friendships:</strong> Harry, Ron and Hermione first met on this train.</p>
+  <p><strong>Memorable moments:</strong> in the third year, a Dementor boarded the train and Professor Lupin drove it away. In the sixth, Draco caught Harry spying and left him petrified under his Invisibility Cloak, until Tonks found him. In the seventh, Death Eaters seized Luna from the train.</p>
+  <p><strong>Behind the films:</strong> the engine was played by a real steam locomotive, Olton Hall, and its ride across Scotland's Glenfinnan Viaduct became a famous scene.</p>
+ </div>
+</section>
+<section id="history">
+ <h2>🏰 The Story of Hogwarts</h2>
+ <div class="story">
+  <p><strong>The beginning:</strong> about a thousand years ago, four great witches and wizards founded the school: Godric Gryffindor, Helga Hufflepuff, Rowena Ravenclaw and Salazar Slytherin. It was a safe place to teach young people magic.</p>
+  <p><strong>The four houses:</strong> each founder valued different qualities and gave their name to a house. Gryffindor's enchanted hat, the Sorting Hat, now chooses each student's house.</p>
+  <p><strong>The quarrel:</strong> Slytherin wanted to admit only pure-blood families. The others disagreed, and he left. Legend said he had built a hidden Chamber of Secrets, which turned out to be real.</p>
+  <p><strong>Through the centuries:</strong> the castle gained its moving staircases, talking portraits, ghosts and secret passages in its long life as a school.</p>
+  <p><strong>The Battle of Hogwarts:</strong> on 2 May 1998, students, teachers and friends defended the castle, and Harry defeated Voldemort. The school was then restored and carried on.</p>
+ </div>
+</section>
+<section id="teachers">
+ <h2>👩‍🏫 Teachers' Corner</h2>
+ <p class="sub">Short stories of the Hogwarts teachers.</p>
+ <div class="grid">
+  <article class="fact"><h3>Albus Dumbledore</h3><p>Headmaster, once the Transfiguration teacher. He guides Harry and leads the fight against Voldemort.</p></article>
+  <article class="fact"><h3>Minerva McGonagall</h3><p>Transfiguration teacher and Head of Gryffindor. Strict, fair and brave in the final battle.</p></article>
+  <article class="fact"><h3>Severus Snape</h3><p>Taught Potions, then Defence, and became Headmaster. He secretly protected Harry.</p></article>
+  <article class="fact"><h3>Filius Flitwick</h3><p>Charms teacher and Head of Ravenclaw, a skilled duellist.</p></article>
+  <article class="fact"><h3>Pomona Sprout</h3><p>Herbology teacher and Head of Hufflepuff. Her Mandrakes helped cure petrified students.</p></article>
+  <article class="fact"><h3>Horace Slughorn</h3><p>Potions teacher who gave Harry the memory needed to understand Voldemort's Horcruxes.</p></article>
+  <article class="fact"><h3>Rubeus Hagrid</h3><p>Gamekeeper who later taught Care of Magical Creatures, and Harry's loyal friend.</p></article>
+  <article class="fact"><h3>Rolanda Hooch</h3><p>Flying teacher and Quidditch referee.</p></article>
+  <article class="fact"><h3>Sybill Trelawney</h3><p>Divination teacher who made the prophecy about Harry.</p></article>
+  <article class="fact"><h3>Firenze</h3><p>A centaur who also taught Divination.</p></article>
+  <article class="fact"><h3>Cuthbert Binns</h3><p>A ghost who teaches History of Magic in a very dull voice.</p></article>
+  <article class="fact"><h3>Aurora Sinistra</h3><p>Astronomy teacher.</p></article>
+  <article class="fact"><h3>Septima Vector</h3><p>Arithmancy teacher, one of Hermione's favourite subjects.</p></article>
+  <article class="fact"><h3>Bathsheda Babbling</h3><p>Ancient Runes teacher, named in Rowling's writing outside the novels.</p></article>
+  <article class="fact"><h3>Charity Burbage</h3><p>Muggle Studies teacher, killed by Voldemort for defending Muggles.</p></article>
+  <article class="fact"><h3>Silvanus Kettleburn</h3><p>Care of Magical Creatures teacher before Hagrid.</p></article>
+  <article class="fact"><h3>Wilhelmina Grubbly-Plank</h3><p>Stood in for Hagrid.</p></article>
+  <article class="fact"><h3>Quirinus Quirrell</h3><p>Defence teacher who secretly carried Voldemort.</p></article>
+  <article class="fact"><h3>Gilderoy Lockhart</h3><p>A boastful Defence teacher who lost his own memory when his spell backfired.</p></article>
+  <article class="fact"><h3>Remus Lupin</h3><p>A kind Defence teacher who taught Harry the Patronus Charm.</p></article>
+  <article class="fact"><h3>Alastor Moody</h3><p>Hired to teach Defence, but Barty Crouch Jr impersonated him that year.</p></article>
+  <article class="fact"><h3>Dolores Umbridge</h3><p>A cruel Ministry official who took control of the school for a time.</p></article>
+  <article class="fact"><h3>Amycus Carrow</h3><p>A Death Eater who taught the Dark Arts.</p></article>
+  <article class="fact"><h3>Alecto Carrow</h3><p>A Death Eater who taught Muggle Studies.</p></article>
+  <article class="fact"><h3>Neville Longbottom</h3><p>Became Herbology teacher as an adult.</p></article>
+ </div>
+</section>
+<section id="triwizard">
+ <h2>🏆 The Triwizard Tournament</h2>
+ <div class="story">
+  <p><strong>The contest:</strong> in Harry's fourth year, Hogwarts hosted Beauxbatons and Durmstrang. The Goblet of Fire chose one champion per school: Cedric Diggory, Fleur Delacour and Viktor Krum. Then it produced a fourth name: Harry Potter.</p>
+  <p><strong>The age rule:</strong> entrants had to be at least 17. Harry was only 14 and had not put his name in.</p>
+  <p><strong>Who did it:</strong> Barty Crouch Jr, a Death Eater disguised as Professor Moody. He confused the Goblet with powerful magic and entered Harry under a fourth school, so he was the only choice for it. Harry had to compete because the Goblet's choice was a binding magical contract.</p>
+  <p><strong>The three tasks:</strong> getting a golden egg past a dragon, rescuing a loved one from the lake, and crossing a dangerous maze.</p>
+  <p><strong>The trap:</strong> the Triwizard Cup had been turned into a Portkey. It took Harry and Cedric to a graveyard, where Cedric was killed and Voldemort regained his body, using Harry's blood.</p>
+  <p><strong>The ending:</strong> Harry escaped and brought Cedric's body back. The false Moody was then unmasked.</p>
+ </div>
+</section>
+<section id="finder">
+ <h2>🔍 Character Finder</h2>
+ <p class="sub">Type the name of a person or creature from the Wizarding World, for example Ollivander, Hedwig or Voldemort.</p>
+ <form onsubmit="event.preventDefault();findPerson()">
+  <input id="personName" maxlength="60" placeholder="Enter a character's name" autocomplete="off">
+  <button type="submit">Find Them</button>
+ </form>
+ <div class="grid" id="personResult" aria-live="polite" style="margin-top:16px"></div>
+</section>
+</main>
+<footer>Unofficial fan-made Potterhead page. Not affiliated with or endorsed by Warner Bros. or the Wizarding World franchise.</footer>
+<script>
+const questions=[
+ {q:"Which quality matters most to you?",a:[["Courage", "Gryffindor"],["Ambition","Slytherin"],["Curiosity","Ravenclaw"],["Loyalty","Hufflepuff"]]},
+ {q:"A difficult challenge appears. You…",a:[["Face it head-on","Gryffindor"],["Find the cleverest route","Slytherin"],["Research every possibility","Ravenclaw"],["Ask your team to work together","Hufflepuff"]]},
+ {q:"Choose a Hogwarts place:",a:[["The Quidditch pitch","Gryffindor"],["The hidden chambers","Slytherin"],["The library","Ravenclaw"],["The cosy common room","Hufflepuff"]]},
+ {q:"What would friends praise you for?",a:[["Standing up for them","Gryffindor"],["Being determined","Slytherin"],["Giving thoughtful advice","Ravenclaw"],["Being dependable","Hufflepuff"]]}
+];
+document.getElementById("quiz").innerHTML=questions.map((q,i)=>`<div class="question"><strong>${i+1}. ${q.q}</strong>${q.a.map((a,j)=>`<label><input style="width:auto;margin-right:8px" type="radio" name="q${i}" value="${a[1]}"> ${a[0]}</label>`).join("")}</div>`).join("");
+function sortMe(){let score={Gryffindor:0,Slytherin:0,Ravenclaw:0,Hufflepuff:0};for(let i=0;i<questions.length;i++){let v=document.querySelector(`input[name=q${i}]:checked`);if(!v){document.getElementById("quizResult").textContent="The hat needs all four answers first!";return}score[v.value]++}let top=Math.max(...Object.values(score));let first=document.querySelector("input[name=q0]:checked").value;let house=score[first]===top?first:Object.keys(score).find(h=>score[h]===top);let lines={Gryffindor:"Bold heart, brave choices. Welcome to Gryffindor!",Slytherin:"Sharp mind and big ambition. Welcome to Slytherin!",Ravenclaw:"A curious mind is your greatest treasure. Welcome to Ravenclaw!",Hufflepuff:"Loyal, fair, and steadfast. Welcome to Hufflepuff!"};document.getElementById("quizResult").textContent="🎩 "+lines[house]}
+const facts=[
+["The Hogwarts Express","The train's fictional platform is 9¾ at King's Cross Station."],
+["A moving staircase","The films brought the magical moving staircases to life with visual effects."],
+["A school motto","Hogwarts' motto is “Draco Dormiens Nunquam Titillandus”—Never tickle a sleeping dragon."],
+["The Golden Trio","Harry, Ron, and Hermione are often called the Golden Trio by fans."],
+["A loyal phoenix","Fawkes is Dumbledore's phoenix and is known for healing tears."],
+["The Marauder's Map","It reveals the location of people inside Hogwarts and the secret passageways it knows."],
+["A special birthday","Harry's birthday is 31 July, the same date as J.K. Rowling's birthday."],
+["The first book","The first Harry Potter novel was published in 1997."],
+["Quidditch","The wizarding sport has seven players on each team."],
+["A giant library","The Hogwarts library is home to many books, including some restricted titles."],
+["The house founders","The four houses are named after Hogwarts' four founders."],
+["A magical language","Parseltongue is the ability to speak to snakes."],
+["The Room of Requirement","It appears when someone truly needs it and can provide a useful space."],
+["The Mirror of Erised","It shows a person's deepest, most desperate desire."],
+["A tiny detail","The name “Voldemort” is based on French words often interpreted as “flight of death.”"],
+["The film owl","Hedwig was played by several snowy owls during filming."],
+["The first film","Harry Potter and the Philosopher's Stone premiered in 2001."],
+["A wizarding sweet","Bertie Bott's Every Flavour Beans come in both lovely and very strange flavours."]
+];
+document.getElementById("factsGrid").innerHTML=facts.map((f,i)=>`<article class="fact"><h3>${String(i+1).padStart(2,"0")} · ${f[0]}</h3><p>${f[1]}</p></article>`).join("");
+const spells=[["Accio","Summons an object to the caster."],["Lumos","Illuminates the wand tip."],["Nox","Extinguishes the light from Lumos."],["Alohomora","Unlocks many locked doors and objects."],["Reparo","Repairs a broken object."],["Silencio","Silences a target."],["Wingardium Leviosa","Makes an object levitate."],["Expecto Patronum","Conjures a Patronus, a protective charm."]];
+document.getElementById("spellGrid").innerHTML=spells.map(s=>`<article class="spell"><strong>${s[0]}</strong><br><button onclick="showSpell('${s[0]}',this)">Reveal meaning</button><p class="meaning" aria-live="polite"></p></article>`).join("");
+function showSpell(name,btn){let s=spells.find(x=>x[0]===name);btn.parentElement.querySelector(".meaning").textContent=s[1]}
+const people=[["Harry James Potter", [], "Student", "Gryffindor", "The Boy Who Lived, a Gryffindor Seeker who defeats Voldemort.", "Daniel Radcliffe"],
+["Hermione Jean Granger", [], "Student", "Gryffindor", "A brilliant Muggle-born witch and one of Harry's best friends.", "Emma Watson"],
+["Ronald Bilius Weasley", ["Ron Weasley"], "Student", "Gryffindor", "Harry's loyal best friend and a skilled wizard's chess player.", "Rupert Grint"],
+["Ginevra Molly Weasley", ["Ginny Weasley"], "Student", "Gryffindor", "A talented witch and Quidditch player who later marries Harry.", "Bonnie Wright"],
+["Fred Weasley", [], "Student", "Gryffindor", "A joker and Beater who starts a joke shop with his twin, George.", "James Phelps"],
+["George Weasley", [], "Student", "Gryffindor", "Fred's twin, a Beater and co-founder of Weasleys' Wizard Wheezes.", "Oliver Phelps"],
+["Percy Ignatius Weasley", ["Percy Weasley"], "Student", "Gryffindor", "A rule-loving Weasley brother who becomes Head Boy.", "Chris Rankin"],
+["Neville Longbottom", [], "Student, later Herbology teacher", "Gryffindor", "A shy boy who grows into a brave leader and destroys Nagini.", "Matthew Lewis"],
+["Luna Lovegood", [], "Student", "Ravenclaw", "A dreamy, honest and loyal member of Dumbledore's Army.", "Evanna Lynch"],
+["Draco Lucius Malfoy", ["Draco Malfoy"], "Student", "Slytherin", "Harry's school rival, from a proud pure-blood family.", "Tom Felton"],
+["Vincent Crabbe", ["Crabbe"], "Student", "Slytherin", "One of Draco's companions.", "Jamie Waylett"],
+["Gregory Goyle", ["Goyle"], "Student", "Slytherin", "One of Draco's companions.", "Josh Herdman"],
+["Cho Chang", [], "Student", "Ravenclaw", "A Ravenclaw Seeker and member of Dumbledore's Army.", "Katie Leung"],
+["Cedric Diggory", [], "Student", "Hufflepuff", "A fair-minded Triwizard champion who is killed in the graveyard.", "Robert Pattinson"],
+["Dean Thomas", [], "Student", "Gryffindor", "Harry's classmate, known for his drawing.", "Alfred Enoch"],
+["Seamus Finnigan", [], "Student", "Gryffindor", "Harry's classmate, famous for accidental explosions in the films.", "Devon Murray"],
+["Lavender Brown", [], "Student", "Gryffindor", "Harry's classmate who dates Ron for a while.", "Jessie Cave (later films)"],
+["Parvati Patil", [], "Student", "Gryffindor", "A member of Dumbledore's Army and Padma's twin.", "Shefali Chowdhury (later films)"],
+["Padma Patil", [], "Student", "Ravenclaw", "Parvati's twin, who goes to the Yule Ball with Ron.", "Afshan Azad (later films)"],
+["Oliver Wood", [], "Student", "Gryffindor", "The dedicated Keeper and captain of the Gryffindor team.", "Sean Biggerstaff"],
+["Tom Marvolo Riddle", ["Tom Riddle", "Voldemort", "Lord Voldemort"], "Former student", "Slytherin", "Born on 31 December 1926 in a London orphanage. His mother, the witch Merope Gaunt, died soon after. His father, Tom Riddle Sr, was a Muggle who had left her, and Dumbledore believed she had used a love potion on him. Tom learned he was a wizard when Dumbledore visited him, joined Slytherin, later made Horcruxes and became Lord Voldemort. He is finally defeated by Harry in 1998.", "Ralph Fiennes (Voldemort), Christian Coulson (teenage Tom)"],
+["James Potter", [], "Former student", "Gryffindor", "Harry's father, a member of the Marauders.", "Adrian Rawlins"],
+["Lily Potter", ["Lily Evans"], "Former student", "Gryffindor", "Harry's mother, whose sacrifice protected him.", "Geraldine Somerville"],
+["Sirius Black", [], "Former student", "Gryffindor", "Harry's godfather and an Animagus who becomes a black dog.", "Gary Oldman"],
+["Peter Pettigrew", ["Wormtail"], "Former student", "Gryffindor", "A Marauder who betrayed the Potters.", "Timothy Spall"],
+["Remus John Lupin", ["Remus Lupin"], "Defence Against the Dark Arts teacher", "Gryffindor", "A kind teacher and werewolf who teaches Harry the Patronus Charm.", "David Thewlis"],
+["Albus Percival Wulfric Brian Dumbledore", ["Dumbledore", "Albus Dumbledore"], "Headmaster", "Gryffindor", "The wise Headmaster and leader of the Order of the Phoenix.", "Richard Harris (films 1-2), Michael Gambon (films 3-8)"],
+["Minerva McGonagall", [], "Transfiguration teacher", "Gryffindor", "The strict but fair Head of Gryffindor, who can turn into a cat.", "Maggie Smith"],
+["Severus Snape", [], "Potions and Defence teacher, later Headmaster", "Slytherin", "A stern teacher who secretly works to protect Harry.", "Alan Rickman"],
+["Rubeus Hagrid", ["Hagrid"], "Gamekeeper and Care of Magical Creatures teacher", "Gryffindor", "A warm-hearted half-giant who loves magical creatures.", "Robbie Coltrane"],
+["Filius Flitwick", [], "Charms teacher", "Ravenclaw", "The skilled Head of Ravenclaw.", "Warwick Davis"],
+["Pomona Sprout", [], "Herbology teacher", "Hufflepuff", "The cheerful Head of Hufflepuff.", "Miriam Margolyes"],
+["Sybill Trelawney", [], "Divination teacher", "Ravenclaw", "She made the prophecy about Harry and Voldemort.", "Emma Thompson"],
+["Horace Slughorn", [], "Potions teacher", "Slytherin", "A teacher who likes collecting talented students in his Slug Club.", "Jim Broadbent"],
+["Gilderoy Lockhart", [], "Defence Against the Dark Arts teacher", "Ravenclaw", "A vain author who took credit for other people's deeds.", "Kenneth Branagh"],
+["Quirinus Quirrell", ["Quirrell", "Professor Quirrell"], "Defence Against the Dark Arts teacher", "Ravenclaw", "A nervous teacher secretly carrying Voldemort.", "Ian Hart"],
+["Dolores Jane Umbridge", ["Dolores Umbridge"], "Defence teacher and High Inquisitor", "Slytherin", "A Ministry official known for pink clothes and cruel rules.", "Imelda Staunton"],
+["Alastor Moody", ["Mad-Eye Moody"], "Defence teacher (impersonated for most of that year)", "", "A famous Auror. Barty Crouch Jr posed as him at Hogwarts.", "Brendan Gleeson"],
+["Rolanda Hooch", ["Madam Hooch"], "Flying teacher", "", "The Quidditch referee who gives first-years flying lessons.", "Zoë Wanamaker"],
+["Garrick Ollivander", ["Ollivander", "Ollivanders", "Mr Ollivander"], "Wandmaker in Diagon Alley", "", "Sells wands, including Harry's holly and phoenix feather wand. He teaches that the wand chooses the wizard.", "John Hurt"],
+["Hedwig", [], "Harry's snowy owl", "", "A birthday present from Hagrid who carries Harry's post. She is killed while Harry is being moved from Privet Drive.", "Played by trained snowy owls"],
+["Dobby", [], "House-elf", "", "Once served the Malfoys, is freed by Harry, and dies helping rescue him and his friends.", "Toby Jones (voice)"],
+["Kreacher", [], "House-elf of the Black family", "", "A grumpy elf who later becomes loyal to Harry.", "Simon McBurney (voice)"],
+["Arthur Weasley", ["Mr Weasley"], "Ministry of Magic worker", "", "Ron's father, who is fascinated by Muggle objects.", "Mark Williams"],
+["Molly Weasley", ["Mrs Weasley"], "Member of the Order of the Phoenix", "", "Ron's caring mother, who defeats Bellatrix.", "Julie Walters"],
+["Bellatrix Lestrange", [], "Death Eater", "", "One of Voldemort's most devoted and cruel followers.", "Helena Bonham Carter"],
+["Lucius Malfoy", [], "Death Eater", "", "Draco's father.", "Jason Isaacs"],
+["Narcissa Malfoy", [], "Draco's mother", "", "She lies to Voldemort about Harry's death to reach her son.", "Helen McCrory"],
+["Vernon Dursley", ["Uncle Vernon"], "Harry's uncle", "", "A Muggle who dislikes anything magical.", "Richard Griffiths"],
+["Petunia Dursley", ["Aunt Petunia"], "Harry's aunt", "", "Lily's sister, who raises Harry unwillingly.", "Fiona Shaw"],
+["Dudley Dursley", [], "Harry's cousin", "", "A spoiled boy who treats Harry badly but later softens.", "Harry Melling"],
+["Cornelius Fudge", [], "Minister for Magic", "", "He refuses for a year to believe that Voldemort has returned.", "Robert Hardy"],
+["Nymphadora Tonks", ["Tonks"], "Auror", "", "A shape-changing witch who marries Lupin.", "Natalia Tena"],
+["Kingsley Shacklebolt", ["Kingsley"], "Auror, later Minister for Magic", "", "A calm and powerful member of the Order.", "George Harris"],
+["Argus Filch", ["Filch"], "Hogwarts caretaker", "", "A caretaker who cannot do magic and loves catching rule-breakers.", "David Bradley"],
+["Nearly Headless Nick", ["Sir Nicholas"], "Gryffindor house ghost", "", "A friendly ghost whose head is not quite cut off.", "John Cleese"],
+["Moaning Myrtle", ["Myrtle"], "Ghost", "", "A student killed by the Basilisk who haunts a girls' bathroom.", "Shirley Henderson"],
+["Fawkes", [], "Dumbledore's phoenix", "", "His tears heal and he can be reborn from ashes.", ""],
+["Buckbeak", [], "Hippogriff", "", "A proud creature saved by Harry and Hermione.", ""],
+["Nagini", [], "Voldemort's snake", "", "She is one of his Horcruxes and is destroyed by Neville.", ""],
+["Crookshanks", [], "Hermione's cat", "", "A clever ginger cat who sees through Scabbers.", ""],
+["Scabbers", [], "Ron's rat", "", "Really Peter Pettigrew in disguise.", ""],
+["Fang", [], "Hagrid's dog", "", "A large boarhound who is not as fierce as he looks.", ""],
+["Aragog", [], "Giant spider", "", "Raised by Hagrid, he leads a colony in the Forbidden Forest.", "Julian Glover (voice)"]];
+const clean=t=>t.toLowerCase().replace(/[^a-z ]/g," ").replace(/\b(professor|prof|madam|sir)\b/g,"").replace(/\s+/g," ").trim();
+function findPerson(){
+ const out=document.getElementById("personResult");out.innerHTML="";
+ const q=clean(document.getElementById("personName").value);
+ if(q.length<3){out.textContent="Please type at least 3 letters of a name.";return}
+ const names=p=>[p[0],...p[1]].map(clean);
+ let found=people.filter(p=>names(p).includes(q));
+ if(!found.length)found=people.filter(p=>q.split(" ").every(w=>names(p).some(n=>n.split(" ").some(x=>x.startsWith(w)))));
+ if(!found.length){out.textContent="No one by that name is in this register yet. Check the spelling and try again.";return}
+ found.forEach(p=>{const card=document.createElement("article");card.className="fact";
+  const h=document.createElement("h3");h.textContent=p[0];card.append(h);
+  [["Role",p[2]],["House",p[3]],["About",p[4]],["Film actor",p[5]]].forEach(([k,v])=>{if(!v)return;const line=document.createElement("p"),b=document.createElement("strong");b.textContent=k+": ";line.append(b,v);card.append(line)});
+  out.append(card)});
+}
+function makeLetter(){
+ const raw=document.getElementById("wizardName").value.trim();
+ if(!raw){document.getElementById("letterHint").textContent="Please enter your name first.";return}
+ const name=raw.replace(/[<>]/g,"").slice(0,45);
+ const safe=JSON.stringify(name);
+ const letter=`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your Hogwarts Letter</title><style>
+ *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle,#26334b,#090d18 75%);font-family:Georgia,serif;color:#2b2017}.wrap{width:min(720px,100%);text-align:center}.top{color:#e6d09e;letter-spacing:3px;font-size:.8rem;margin-bottom:18px}.env{position:relative;margin:auto;width:min(520px,100%);height:330px;background:linear-gradient(145deg,#e9d9ad,#c9b17a);box-shadow:0 18px 45px #0008;border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .5s}.env:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#b99a63 50%,#d5bf8c 100%);clip-path:polygon(0 0,100% 0,50% 65%)}.env:after{content:"";position:absolute;inset:0;background:linear-gradient(35deg,#c6ad77,transparent 55%);clip-path:polygon(0 100%,100% 100%,50% 48%)}.crest{position:absolute;z-index:2;left:50%;top:48%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a92e36,#64101c 70%);border:4px double #e5c778;display:grid;place-items:center;color:#f6dfa0;font-size:2.2rem;box-shadow:0 4px 14px #442}.crest small{display:block;font-size:.48rem;letter-spacing:1px}.tap{color:#f2dfb6;margin:17px 0 25px}.paper{display:none;text-align:left;background:repeating-linear-gradient(#f5e9c9 0 31px,#e6d7b6 32px);padding:clamp(22px,5vw,48px);box-shadow:0 18px 45px #0009;border:1px solid #bda477;line-height:1.65;animation:unroll .8s ease}.paper.show{display:block}.paper h1{text-align:center;font-size:clamp(1.5rem,5vw,2.2rem);color:#6b1825;margin:10px 0 25px}.paper .crestmini{text-align:center;color:#791c2b;font-size:2rem}.paper p{margin:12px 0}.paper .sign{margin-top:28px;font-style:italic}.congrats{color:#f2d99d;font-size:1.4rem;margin:0 0 14px}@keyframes unroll{from{opacity:0;transform:translateY(20px) scaleY(.8)}to{opacity:1;transform:none}}button{border:0;border-radius:24px;padding:12px 20px;background:#d8b56d;color:#24190e;font:bold 1rem Georgia;cursor:pointer;margin:12px 0}.note{color:#c8c0b2;font-size:.82rem;margin-top:20px}@media(max-width:500px){.env{height:260px}}</style></head><body><div class="wrap"><div class="top">THE HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY</div><div class="congrats">A very special delivery has arrived…</div><div class="env" id="env" role="button" tabindex="0" aria-label="Open your Hogwarts envelope" onclick="openLetter()"><div class="crest">H<span style="font-size:1rem">✦</span><small>HOGWARTS</small></div></div><div class="tap" id="tap">✉ Tap the Hogwarts seal to open your letter ✉</div><article class="paper" id="paper"><div class="crestmini">⚜</div><h1>HOGWARTS SCHOOL<br>OF WITCHCRAFT AND WIZARDRY</h1><p><strong>Dear ${name.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")},</strong></p><p>We are delighted to inform you that a place has been reserved for you at Hogwarts School of Witchcraft and Wizardry.</p><p>Your journey into the magical world is about to begin. You are invited to join our community of young witches and wizards, where you will discover new subjects, make remarkable friends, and learn to use your talents with care and wisdom.</p><p><strong>Your first-year preparations:</strong></p><ul><li>Bring your curiosity and a willingness to learn.</li><li>Be kind to your fellow students and respectful of the school rules.</li><li>Keep an eye out for further instructions from the school.</li></ul><p>We look forward to welcoming you to Hogwarts. Until then, may your days be full of wonder and your adventures full of good sense.</p><p class="sign">Yours sincerely,<br><strong>Office of the Headmistress</strong><br>Hogwarts School of Witchcraft and Wizardry</p><p style="text-align:center;color:#751b2a;font-weight:bold;margin-top:28px">★ THE HOGWARTS ACCEPTANCE LETTER ★</p></article><div><button id="again" style="display:none" onclick="closeLetter()">Read it again</button></div><div class="note">A fan-made Hogwarts-inspired letter, not an official school document.</div></div><script>function closeLetter(){document.getElementById('env').style.display='';document.getElementById('tap').style.display='';document.getElementById('paper').classList.remove('show');document.getElementById('again').style.display='none';document.querySelector('.congrats').textContent='A very special delivery has arrived…';window.scrollTo(0,0)}function openLetter(){document.getElementById('env').style.display='none';document.getElementById('tap').style.display='none';document.getElementById('paper').classList.add('show');document.getElementById('again').style.display='inline-block';document.querySelector('.congrats').textContent='CONGRATULATIONS, '+${safe}+'!';}document.getElementById('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});<\/script></body></html>`;
+ const hint=document.getElementById("letterHint");
+ const frame=document.getElementById("letterFrame");
+ let tab=null,url="";
+ try{
+  url=URL.createObjectURL(new Blob([letter],{type:"text/html;charset=utf-8"}));
+  tab=window.open(url,"_blank");
+ }catch(e){tab=null}
+ if(tab){
+  frame.hidden=true;
+  hint.textContent="Your owl has delivered the letter in a new tab!";
+  // The URL is kept alive so the new tab can be refreshed.
+ }else{
+  if(url)URL.revokeObjectURL(url);
+  frame.srcdoc=letter;
+  frame.hidden=false;
+  hint.textContent="The new tab was blocked, so your owl delivered the letter right here.";
+  frame.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+}
+// Original tune made in the browser, so no audio file is needed.
+const tune=[62,69,72,71,67,69,64,0,65,72,76,74,69,71,67,0,69,74,77,76,72,74,71,67,65,64,60,64,62,0,0,0];
+const musicBtn=document.getElementById("music");
+let audio=null,timer=null,step=0,song=null,songOn=false;
+const songFile=document.getElementById("songFile"),pick=document.getElementById("pick");
+function label(on){musicBtn.textContent=on?"🎵 Music: On":"🎵 Music: Off";musicBtn.setAttribute("aria-pressed",on)}
+pick.addEventListener("click",()=>songFile.click());
+songFile.addEventListener("change",()=>{const f=songFile.files[0];if(!f)return;setMusic(false);if(song)URL.revokeObjectURL(song.src);song=new Audio(URL.createObjectURL(f));song.loop=true;setMusic(true)});
+function note(midi,gain){const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type="triangle";o.frequency.value=440*Math.pow(2,(midi-69)/12);g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.001,t+1.1);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+1.2)}
+function playStep(){const n=tune[step%tune.length];if(n){note(n+12,0.09);if(step%4===0)note(n-12,0.05)}step++}
+function setMusic(on){
+ if(song){songOn=on;if(on)song.play().catch(()=>{songOn=false;label(false)});else song.pause();label(on);return}
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+ clearInterval(timer);timer=null;
+ if(on){audio=audio||new Ctx();audio.resume();playStep();timer=setInterval(playStep,420)}
+ else if(audio)audio.suspend();
+ label(on);
+}
+musicBtn.addEventListener("click",()=>setMusic(!(timer||songOn)));
+function firstTap(e){document.removeEventListener("click",firstTap,true);if(![musicBtn,pick,songFile].includes(e.target))setMusic(true)}
+document.addEventListener("click",firstTap,true);
+window.addEventListener("blur",()=>{if(document.activeElement&&document.activeElement.title.startsWith("Official soundtrack")&&(timer||songOn))setMusic(false)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&(timer||songOn))setMusic(false)});
+// Menu slides away on the way down and returns on the way up.
+const menu=document.querySelector("nav");
+let lastY=window.scrollY,jumping=false;
+function updateMenu(){
+ const y=window.scrollY,start=document.querySelector("header").offsetHeight;
+ if(y<=start){menu.classList.remove("away")}
+ else if(jumping||y>lastY+4){menu.classList.add("away")}
+ else if(y<lastY-4){menu.classList.remove("away")}
+ lastY=y;
+}
+window.addEventListener("scroll",updateMenu,{passive:true});
+menu.addEventListener("click",e=>{if(e.target.closest("a"))jumping=true});
+["touchstart","wheel","keydown"].forEach(t=>window.addEventListener(t,e=>{if(!menu.contains(e.target))jumping=false},{passive:true}));
+</script>
+</body>
+</html>
